@@ -93,17 +93,44 @@ class SpeechService {
   }
 
   Future<VoiceCheckResult> _doInitialize() async {
-    var engines = await _engine.getEngines();
-    var voices = await _engine.getVoices();
-    var languages = await _engine.getLanguages();
+    if (kIsWeb) {
+      // On web (especially iPad/iPhone Safari), speechSynthesis can stall or
+      // report empty voices before a user gesture. Never hang or block startup
+      // because all 152 MP3 clips play directly via HTML5 Audio.
+      List<TtsVoiceInfo> voices = const [];
+      List<String> languages = const [];
+      try {
+        voices = await _engine
+            .getVoices()
+            .timeout(const Duration(milliseconds: 1200));
+        languages = await _engine
+            .getLanguages()
+            .timeout(const Duration(milliseconds: 1200));
+      } catch (_) {}
 
-    // On web, speechSynthesis.getVoices() often populates asynchronously
-    // shortly after page load. Retry once before concluding no voices exist.
-    if (kIsWeb && voices.isEmpty && languages.isEmpty) {
-      await Future<void>.delayed(const Duration(milliseconds: 250));
-      voices = await _engine.getVoices();
-      languages = await _engine.getLanguages();
+      final englishVoice = _pickBestEnglishVoice(voices);
+      final englishLocale =
+          englishVoice?.normalizedLocale ??
+              _pickBestEnglishLanguage(languages) ??
+              'en-US';
+      final arabicVoice = _pickBestArabicVoice(voices);
+      final arabicLocale =
+          arabicVoice?.normalizedLocale ?? _pickBestArabicLanguage(languages);
+
+      final result = VoiceCheckResult(
+        status: VoiceCheckStatus.ready,
+        selectedEnglishLocale: englishLocale,
+        selectedEnglishVoice: englishVoice,
+        selectedArabicLocale: arabicLocale,
+        selectedArabicVoice: arabicVoice,
+      );
+      _lastResult = result;
+      return result;
     }
+
+    final engines = await _engine.getEngines();
+    final voices = await _engine.getVoices();
+    final languages = await _engine.getLanguages();
 
     if (engines.isEmpty && voices.isEmpty && languages.isEmpty) {
       const result = VoiceCheckResult(status: VoiceCheckStatus.noEngine);
@@ -160,10 +187,14 @@ class SpeechService {
 
     final clipPath = '${AppConstants.audioAssetDir}/$id.mp3';
     if (await _assetChecker.exists(clipPath)) {
-      await _clipPlayer.playAsset(
-        clipPath,
-        playbackRate: slow ? _slowClipRate : 1.0,
-      );
+      try {
+        await _clipPlayer.playAsset(
+          clipPath,
+          playbackRate: slow ? _slowClipRate : 1.0,
+        );
+      } catch (_) {
+        // Ignore browser autoplay blocks on initial card load before first tap.
+      }
       return;
     }
 
@@ -175,12 +206,16 @@ class SpeechService {
       await Future<void>.delayed(const Duration(milliseconds: 60));
     }
 
-    await _applyEnglishVoice(
-      status.selectedEnglishLocale!,
-      status.selectedEnglishVoice,
-    );
-    await _engine.setSpeechRate(slow ? _slowRate : _normalRate);
-    await _engine.speak(text);
+    try {
+      await _applyEnglishVoice(
+        status.selectedEnglishLocale!,
+        status.selectedEnglishVoice,
+      );
+      await _engine.setSpeechRate(slow ? _slowRate : _normalRate);
+      await _engine.speak(text);
+    } catch (_) {
+      // Never crash or hang UI if platform TTS fails.
+    }
   }
 
   /// Speaks a joyful English praise phrase (e.g. "Great job!").
