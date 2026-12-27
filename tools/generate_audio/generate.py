@@ -80,7 +80,7 @@ def collect_items() -> list[tuple[str, str]]:
                 items.append(
                     (
                         f"letter_{letter.lower()}",
-                        f"Letter {letter}. {example.capitalize()}.",
+                        f"{letter}! {example.capitalize()}.",
                     )
                 )
 
@@ -197,7 +197,8 @@ def main() -> None:
             print(f"  [skip] {out_mp3.name}")
             continue
         print(f"  [gen]  {out_mp3.name} -> {text!r}")
-        synthesize_mp3(kokoro, text, out_mp3, voice=args.voice, speed=args.speed)
+        item_voice = "af_nova" if item_id.startswith("letter_") else args.voice
+        synthesize_mp3(kokoro, text, out_mp3, voice=item_voice, speed=args.speed)
 
     print("Done.")
 

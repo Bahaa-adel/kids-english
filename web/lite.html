@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Kids English">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest-lite.json">
   <title>Kids English</title>
   <style>
     @font-face {
@@ -723,7 +723,15 @@
   fetchJson(BASE + 'content/units.json', function (e, d) { if (d) state.units = d.units; done(); });
   fetchJson(BASE + 'content/letters.json', function (e, d) { if (d) state.letters = d.letters; done(); });
   fetchJson(BASE + 'content/sentences.json', function (e, d) { if (d) state.sentences = d.sentences; done(); });
+
+  // Register offline Service Worker after initial render
+  if ('serviceWorker' in navigator) {
+    setTimeout(function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    }, 3000);
+  }
 })();
 </script>
 </body>
 </html>
+
