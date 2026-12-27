@@ -20,12 +20,14 @@ class AudioplayersClipPlayer implements ClipPlayer {
     final relativePath = assetPath.startsWith('assets/')
         ? assetPath.substring('assets/'.length)
         : assetPath;
-    await _player.stop();
-    await _player.play(AssetSource(relativePath));
     try {
-      await _player.setPlaybackRate(playbackRate);
+      await _player.stop();
+      await _player.play(AssetSource(relativePath));
+      if (playbackRate != 1.0) {
+        await _player.setPlaybackRate(playbackRate);
+      }
     } catch (_) {
-      // Some web audio backends ignore playbackRate changes before metadata loads.
+      // iOS/iPad Safari may reject autoplay before first user gesture.
     }
   }
 
