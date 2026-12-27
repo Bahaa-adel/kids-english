@@ -36,31 +36,56 @@
     }
     #loading-indicator {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      display: -webkit-flex;
       display: flex;
+      -webkit-flex-direction: column;
       flex-direction: column;
+      -webkit-align-items: center;
       align-items: center;
+      -webkit-justify-content: center;
       justify-content: center;
-      gap: 16px;
       color: #1F9D8B;
       background-color: #FFFBF2;
       z-index: 9999;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
     }
     #loading-indicator img {
       width: 96px;
       height: 96px;
       border-radius: 24px;
+      margin-bottom: 14px;
     }
     .spinner {
       width: 36px;
       height: 36px;
+      margin-top: 14px;
       border: 4px solid #D1FAE5;
       border-top-color: #1F9D8B;
       border-radius: 50%;
+      -webkit-animation: spin 0.9s linear infinite;
       animation: spin 0.9s linear infinite;
+    }
+    @-webkit-keyframes spin {
+      to { -webkit-transform: rotate(360deg); }
     }
     @keyframes spin {
       to { transform: rotate(360deg); }
+    }
+    #boot-error {
+      display: none;
+      margin-top: 18px;
+      max-width: 360px;
+      color: #B91C1C;
+      font-size: 15px;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -68,8 +93,25 @@
   <div id="loading-indicator">
     <img src="icons/Icon-192.png" alt="Kids English" />
     <div style="font-size: 24px; font-weight: 700;">Kids English</div>
-    <div class="spinner"></div>
+    <div class="spinner" id="boot-spinner"></div>
+    <div id="boot-error" dir="rtl"></div>
   </div>
+  <script>
+    function showBootError(msg) {
+      var err = document.getElementById('boot-error');
+      var sp = document.getElementById('boot-spinner');
+      if (sp) sp.style.display = 'none';
+      if (err) {
+        err.style.display = 'block';
+        err.innerText = 'المتصفح على هذا الجهاز قديم ولا يدعم تشغيل التطبيق بالكامل. يرجى تحديث iPadOS (إصدار 15 أو أحدث) أو فتحه من جهاز أحدث.\n(' + msg + ')';
+      }
+    }
+    window.addEventListener('error', function (e) {
+      if (document.getElementById('loading-indicator')) {
+        showBootError(e && e.message ? e.message : 'Browser error');
+      }
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
   <script>
     if ('serviceWorker' in navigator) {
