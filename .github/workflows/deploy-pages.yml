@@ -1,0 +1,69 @@
+name: Deploy Kids English PWA to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Web PWA for GitHub Pages
+        run: flutter build web --release --no-wasm-dry-run --base-href /kids-english/
+
+      - name: Prepare SPA fallback and offline precache manifest
+        run: |
+          cp build/web/index.html build/web/404.html
+          touch build/web/.nojekyll
+          rm -f build/web/.htaccess build/web/*.map
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          web_dir = Path("build/web")
+          exclude = {".htaccess", "sw.js", "flutter_service_worker.js", "precache_manifest.json", "404.html"}
+          precache = ["./"]
+          for p in sorted(web_dir.rglob("*")):
+              if not p.is_file() or p.name in exclude or p.suffix == ".map" or p.name.startswith("."):
+                  continue
+              precache.append("./" + p.relative_to(web_dir).as_posix())
+          (web_dir / "precache_manifest.json").write_text(json.dumps(precache, indent=2), encoding="utf-8")
+          print(f"Wrote precache_manifest.json ({len(precache)} entries)")
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
