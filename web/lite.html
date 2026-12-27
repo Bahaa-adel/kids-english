@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kids English">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Kids English</title>
+  <style>
+    @font-face {
+      font-family: 'Baloo';
+      src: url('assets/assets/fonts/BalooBhaijaan2-Variable.ttf') format('truetype');
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: #FFFBF2; color: #1E293B;
+      font-family: 'Baloo', -apple-system, BlinkMacSystemFont, sans-serif;
+      touch-action: manipulation;
+      -webkit-user-select: none; user-select: none;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 16px 18px 36px; }
+    .topbar {
+      display: -webkit-flex; display: flex;
+      -webkit-align-items: center; align-items: center;
+      -webkit-justify-content: space-between; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .title { font-size: 26px; font-weight: 700; color: #1F9D8B; margin: 0; }
+    .sub { font-size: 15px; color: #5B6B7F; margin: 2px 0 0; }
+    .btn {
+      display: -webkit-inline-flex; display: inline-flex;
+      -webkit-align-items: center; align-items: center;
+      -webkit-justify-content: center; justify-content: center;
+      min-height: 64px; min-width: 64px; padding: 12px 22px;
+      border-radius: 22px; border: none; cursor: pointer;
+      font-family: inherit; font-size: 20px; font-weight: 700;
+      color: #fff; background: #1F9D8B;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .btn:active { -webkit-transform: scale(0.97); transform: scale(0.97); }
+    .btn-outline {
+      background: #fff; color: #1E293B;
+      border: 2.5px solid #CBD5E1; box-shadow: none;
+    }
+    .btn-amber { background: #FFB703; color: #1E293B; }
+    .btn-circle { width: 70px; height: 70px; padding: 0; border-radius: 50%; font-size: 30px; }
+    .btn-back {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #fff; color: #1E293B; border: 2px solid #E2E8F0;
+      font-size: 26px; cursor: pointer;
+    }
+    .badge {
+      padding: 6px 14px; border-radius: 16px; font-size: 17px;
+      font-weight: 700; background: #E6F7F4; color: #1F9D8B;
+    }
+    .row { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+    .row-center { -webkit-justify-content: center; justify-content: center; }
+    .gap12 > * { margin-left: 12px; }
+    .gap12 > *:last-child { margin-left: 0; }
+    .grid2 {
+      display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap;
+      margin: -8px;
+    }
+    .grid2 > .cell { width: 50%; padding: 8px; }
+    .grid4 {
+      display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap;
+      margin: -6px; direction: ltr;
+    }
+    .grid4 > .cell { width: 25%; padding: 6px; }
+    .banner {
+      display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+      padding: 16px 18px; border-radius: 26px; color: #fff;
+      margin-bottom: 12px; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .banner-img {
+      width: 70px; height: 70px; border-radius: 20px; background: rgba(255,255,255,0.94);
+      display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+      -webkit-justify-content: center; justify-content: center;
+      margin-left: 16px; padding: 8px; -webkit-flex-shrink: 0; flex-shrink: 0;
+    }
+    .banner-img img { max-width: 100%; max-height: 100%; }
+    .card {
+      background: #fff; border-radius: 30px; padding: 22px;
+      border: 3px solid #E2E8F0; text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .word-img { height: 220px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto 12px; }
+    .word-en { direction: ltr; font-size: 44px; font-weight: 700; margin: 6px 0 14px; color: #1E293B; }
+    .ar-pill {
+      display: inline-block; min-height: 58px; line-height: 58px;
+      padding: 0 24px; border-radius: 20px; background: #F1F5F9;
+      font-size: 22px; font-weight: 700; color: #475569; cursor: pointer;
+    }
+    .choice-card {
+      background: #fff; border-radius: 24px; padding: 14px;
+      border: 3px solid #E2E8F0; text-align: center; cursor: pointer;
+      min-height: 150px; display: -webkit-flex; display: flex;
+      -webkit-flex-direction: column; flex-direction: column;
+      -webkit-align-items: center; align-items: center;
+      -webkit-justify-content: center; justify-content: center;
+    }
+    .choice-card img { width: 100px; height: 100px; object-fit: contain; }
+    .choice-correct { background: #DCFCE7 !important; border-color: #16A34A !important; }
+    .choice-wrong { border-color: #FF6B57 !important; }
+    .letter-tile {
+      border-radius: 20px; padding: 14px 6px; text-align: center;
+      color: #fff; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    .letter-big { font-size: 28px; font-weight: 700; line-height: 1.1; }
+    .letter-sub { font-size: 13px; opacity: 0.92; margin-top: 4px; }
+    .trace-box {
+      position: relative; width: 100%; height: 240px;
+      background: #fff; border-radius: 24px; border: 3px solid #CBD5E1;
+      overflow: hidden; margin: 12px 0;
+    }
+    .trace-guide {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+      -webkit-justify-content: center; justify-content: center;
+      font-size: 185px; font-weight: 700; opacity: 0.16; pointer-events: none;
+      direction: ltr;
+    }
+    .trace-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .nav-row { display: -webkit-flex; display: flex; margin-top: 16px; }
+    .nav-row .btn { -webkit-flex: 1; flex: 1; }
+    .nav-row .btn:first-child { margin-left: 12px; }
+    .stars { color: #FFB703; font-size: 22px; letter-spacing: 2px; }
+    .section-h { font-size: 22px; font-weight: 700; margin: 18px 0 10px; }
+    .input {
+      width: 100%; padding: 14px 16px; border-radius: 18px;
+      border: 2px solid #CBD5E1; font-size: 20px; font-family: inherit;
+      margin-bottom: 12px; background: #fff;
+    }
+    .chip {
+      display: inline-block; padding: 10px 18px; margin: 4px;
+      border-radius: 18px; border: 2px solid #1F9D8B; background: #fff;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .chip-on { background: #1F9D8B; color: #fff; }
+  </style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div style="text-align:center;padding:60px 20px;">
+    <img src="icons/Icon-192.png" width="96" height="96" style="border-radius:24px;" alt="Kids English">
+    <h1 class="title" style="margin-top:12px;">Kids English</h1>
+    <p class="sub">جاري التحميل...</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var BASE = 'assets/assets/';
+  var state = {
+    units: [],
+    letters: [],
+    sentences: [],
+    audio: new Audio(),
+    sfx: new Audio(),
+    progress: loadJson('ke_lite_progress', { stars: {} }),
+    profile: loadJson('ke_lite_profile', { name: '', enName: '', age: 5, gender: 'boy', country: 'egypt' })
+  };
+
+  var COUNTRIES = [
+    { id: 'egypt', en: 'Egypt', ar: 'مصر' },
+    { id: 'saudi_arabia', en: 'Saudi Arabia', ar: 'السعودية' },
+    { id: 'uae', en: 'the UAE', ar: 'الإمارات' },
+    { id: 'jordan', en: 'Jordan', ar: 'الأردن' },
+    { id: 'kuwait', en: 'Kuwait', ar: 'الكويت' },
+    { id: 'qatar', en: 'Qatar', ar: 'قطر' },
+    { id: 'morocco', en: 'Morocco', ar: 'المغرب' },
+    { id: 'algeria', en: 'Algeria', ar: 'الجزائر' },
+    { id: 'tunisia', en: 'Tunisia', ar: 'تونس' },
+    { id: 'iraq', en: 'Iraq', ar: 'العراق' },
+    { id: 'palestine', en: 'Palestine', ar: 'فلسطين' },
+    { id: 'lebanon', en: 'Lebanon', ar: 'لبنان' },
+    { id: 'oman', en: 'Oman', ar: 'عُمان' },
+    { id: 'bahrain', en: 'Bahrain', ar: 'البحرين' },
+    { id: 'sudan', en: 'Sudan', ar: 'السودان' },
+    { id: 'libya', en: 'Libya', ar: 'ليبيا' }
+  ];
+  var AGE_WORDS = { 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight' };
+
+  function loadJson(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function imgUrl(path) {
+    return 'assets/' + path;
+  }
+
+  function playMp3(id, slow) {
+    try {
+      state.audio.pause();
+      state.audio.src = BASE + 'audio/' + id + '.mp3';
+      state.audio.playbackRate = slow ? 0.72 : 1.0;
+      var p = state.audio.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function playSfx(name) {
+    try {
+      state.sfx.pause();
+      state.sfx.src = BASE + 'sfx/' + name + '.mp3';
+      var p = state.sfx.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function speakText(text, slow) {
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = slow ? 0.6 : 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+
+  function fetchJson(url, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          cb(null, JSON.parse(xhr.responseText));
+        } else {
+          cb(new Error('HTTP ' + xhr.status));
+        }
+      }
+    };
+    xhr.send();
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function starsStr(n) {
+    var s = '';
+    for (var i = 0; i < 3; i++) s += (i < n ? '★' : '☆');
+    return s;
+  }
+
+  function render(html) {
+    document.getElementById('app').innerHTML = html;
+  }
+
+  // ===== HOME =====
+  function showHome() {
+    var greet = state.profile.name ? ('أهلاً يا ' + state.profile.name + '!') : 'أهلاً بك!';
+    var html =
+      '<div class="topbar">' +
+        '<div class="row">' +
+          '<img src="icons/Icon-192.png" width="60" height="60" style="border-radius:18px;margin-left:12px;">' +
+          '<div><h1 class="title">' + greet + '</h1><p class="sub">اختر ماذا تريد أن تتعلم اليوم</p></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="grid2" style="margin-bottom:12px;">' +
+        '<div class="cell"><div class="banner" style="background:#3B82F6;margin:0;" onclick="KE.letters()">' +
+          '<div style="font-size:28px;font-weight:700;margin-left:10px;direction:ltr;">ABC</div>' +
+          '<div><div style="font-size:20px;font-weight:700;">الحروف</div><div style="font-size:14px;direction:ltr;">A – Z</div></div>' +
+        '</div></div>' +
+        '<div class="cell"><div class="banner" style="background:#FF7A59;margin:0;" onclick="KE.aboutMe()">' +
+          '<div style="font-size:26px;font-weight:700;margin-left:10px;direction:ltr;">Hi!</div>' +
+          '<div><div style="font-size:20px;font-weight:700;">عرّف بنفسك</div><div style="font-size:14px;direction:ltr;">About Me</div></div>' +
+        '</div></div>' +
+      '</div>' +
+      '<div class="section-h">الوحدات الثمانية</div>';
+
+    for (var i = 0; i < state.units.length; i++) {
+      var u = state.units[i];
+      var st = state.progress.stars[u.id] || 0;
+      html +=
+        '<div class="banner" style="background:' + u.color + ';" onclick="KE.unitHub(\'' + u.id + '\')">' +
+          '<div class="banner-img"><img src="' + imgUrl(u.words[0].image) + '"></div>' +
+          '<div style="-webkit-flex:1;flex:1;">' +
+            '<div style="font-size:24px;font-weight:700;">' + u.titleAr + '</div>' +
+            '<div style="font-size:17px;opacity:0.92;direction:ltr;text-align:right;">' + u.titleEn + '</div>' +
+            '<div class="stars">' + starsStr(st) + '</div>' +
+          '</div>' +
+          '<div style="font-size:32px;">▶</div>' +
+        '</div>';
+    }
+    render(html);
+  }
+
+  function findUnit(id) {
+    for (var i = 0; i < state.units.length; i++) {
+      if (state.units[i].id === id) return state.units[i];
+    }
+    return state.units[0];
+  }
+
+  // ===== UNIT HUB =====
+  function showUnitHub(unitId) {
+    var u = findUnit(unitId);
+    var st = state.progress.stars[u.id] || 0;
+    var html =
+      '<div class="topbar">' +
+        '<button class="btn-back" onclick="KE.home()">→</button>' +
+        '<h2 class="title" style="color:' + u.color + ';">' + u.titleAr + '</h2>' +
+        '<div class="stars">' + starsStr(st) + '</div>' +
+      '</div>' +
+      '<div class="banner" style="background:' + u.color + ';" onclick="KE.learn(\'' + u.id + '\',0)">' +
+        '<div style="font-size:32px;margin-left:14px;">📖</div>' +
+        '<div><div style="font-size:22px;font-weight:700;">١. تعلّم الكلمات</div><div style="font-size:15px;">Learn Cards</div></div>' +
+      '</div>' +
+      '<div class="banner" style="background:#3B82F6;" onclick="KE.listen(\'' + u.id + '\')">' +
+        '<div style="font-size:32px;margin-left:14px;">🔊</div>' +
+        '<div><div style="font-size:22px;font-weight:700;">٢. استمع واختر</div><div style="font-size:15px;">Listen & Choose</div></div>' +
+      '</div>' +
+      '<div class="banner" style="background:#0EA5E9;" onclick="KE.sentences(\'' + u.id + '\',0)">' +
+        '<div style="font-size:32px;margin-left:14px;">💬</div>' +
+        '<div><div style="font-size:22px;font-weight:700;">٣. جمل قصيرة</div><div style="font-size:15px;">Short Sentences</div></div>' +
+      '</div>' +
+      '<div class="banner" style="background:#F59E0B;" onclick="KE.quiz(\'' + u.id + '\')">' +
+        '<div style="font-size:32px;margin-left:14px;">🏆</div>' +
+        '<div><div style="font-size:22px;font-weight:700;">٤. اختبار النجوم</div><div style="font-size:15px;">Quiz (8 Questions)</div></div>' +
+      '</div>';
+    render(html);
+  }
+
+  // ===== LEARN CARDS =====
+  var learnArShown = false;
+  function showLearn(unitId, idx) {
+    var u = findUnit(unitId);
+    if (idx >= u.words.length) {
+      playSfx('celebrate');
+      playMp3('praise_great_job', false);
+      render(
+        '<div class="card" style="margin-top:40px;">' +
+          '<div style="font-size:72px;">⭐</div>' +
+          '<h2 style="font-size:32px;color:' + u.color + ';margin:8px 0;">أحسنت!</h2>' +
+          '<p style="font-size:20px;">تعلّمت جميع كلمات ' + u.titleAr + '</p>' +
+          '<div style="margin-top:24px;">' +
+            '<button class="btn" style="width:100%;background:' + u.color + ';margin-bottom:12px;" onclick="KE.learn(\'' + u.id + '\',0)">أعد البطاقات</button>' +
+            '<button class="btn btn-outline" style="width:100%;" onclick="KE.unitHub(\'' + u.id + '\')">العودة للوحدة</button>' +
+          '</div>' +
+        '</div>'
+      );
+      return;
+    }
+    learnArShown = false;
+    var w = u.words[idx];
+    playMp3(w.id, false);
+    var html =
+      '<div class="topbar">' +
+        '<button class="btn-back" onclick="KE.unitHub(\'' + u.id + '\')">→</button>' +
+        '<h2 class="title" style="color:' + u.color + ';">' + u.titleAr + '</h2>' +
+        '<div class="badge">' + (idx + 1) + ' من ' + u.words.length + '</div>' +
+      '</div>' +
+      '<div class="card" style="border-color:' + u.color + ';" onclick="KE.play(\'' + w.id + '\',false)">' +
+        '<img class="word-img" src="' + imgUrl(w.image) + '" alt="' + w.en + '">' +
+        '<div class="word-en">' + w.en + '</div>' +
+        '<div class="ar-pill" id="arPill" onclick="event.stopPropagation();KE.toggleAr(\'' + w.ar.replace(/'/g, "\\'") + '\')">المعنى بالعربية</div>' +
+      '</div>' +
+      '<div class="row row-center gap12" style="margin-top:18px;">' +
+        '<button class="btn btn-circle" style="background:' + u.color + ';" onclick="KE.play(\'' + w.id + '\',false)">🔊</button>' +
+        '<button class="btn btn-circle btn-amber" onclick="KE.play(\'' + w.id + '\',true)">🐢</button>' +
+      '</div>' +
+      '<div class="nav-row">' +
+        '<button class="btn btn-outline" ' + (idx === 0 ? 'disabled style="opacity:0.4;"' : 'onclick="KE.learn(\'' + u.id + '\',' + (idx - 1) + ')"') + '>→ السابق</button>' +
+        '<button class="btn" style="background:' + u.color + ';" onclick="KE.learn(\'' + u.id + '\',' + (idx + 1) + ')">' + (idx === u.words.length - 1 ? 'إنهاء ✓' : 'التالي ←') + '</button>' +
+      '</div>';
+    render(html);
+  }
+
+  // ===== LISTEN & CHOOSE / QUIZ =====
+  var game = null;
+  function startGame(unitId, isQuiz) {
+    var u = findUnit(unitId);
+    var targets = shuffle(u.words).slice(0, Math.min(8, u.words.length));
+    var qs = [];
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i];
+      var count = i < 2 ? 2 : (i < 5 ? 3 : 4);
+      var dist = shuffle(u.words.filter(function (x) { return x.id !== t.id; })).slice(0, count - 1);
+      qs.push({ target: t, options: shuffle([t].concat(dist)) });
+    }
+    game = { unit: u, isQuiz: isQuiz, qs: qs, idx: 0, wrong: 0, firstTry: 0, answered: false, hint: false, lastWrong: null };
+    renderGame();
+    playMp3(qs[0].target.id, false);
+  }
+
+  function renderGame() {
+    var g = game;
+    var u = g.unit;
+    if (g.idx >= g.qs.length) {
+      var stars = g.firstTry >= 7 ? 3 : (g.firstTry >= 5 ? 2 : 1);
+      if (g.isQuiz) {
+        state.progress.stars[u.id] = Math.max(state.progress.stars[u.id] || 0, stars);
+        saveJson('ke_lite_progress', state.progress);
+      }
+      playSfx('celebrate');
+      playMp3('praise_awesome', false);
+      render(
+        '<div class="card" style="margin-top:40px;">' +
+          '<div class="stars" style="font-size:56px;">' + starsStr(stars) + '</div>' +
+          '<h2 style="font-size:32px;color:' + u.color + ';margin:8px 0;">أحسنت يا بطل!</h2>' +
+          '<p style="font-size:20px;">حصلت على ' + stars + ' من 3 نجوم</p>' +
+          '<div style="margin-top:24px;">' +
+            '<button class="btn" style="width:100%;background:' + u.color + ';margin-bottom:12px;" onclick="KE.' + (g.isQuiz ? 'quiz' : 'listen') + '(\'' + u.id + '\')">العب مرة أخرى</button>' +
+            '<button class="btn btn-outline" style="width:100%;" onclick="KE.unitHub(\'' + u.id + '\')">العودة للوحدة</button>' +
+          '</div>' +
+        '</div>'
+      );
+      return;
+    }
+
+    var q = g.qs[g.idx];
+    var html =
+      '<div class="topbar">' +
+        '<button class="btn-back" onclick="KE.unitHub(\'' + u.id + '\')">→</button>' +
+        '<h2 class="title" style="color:' + u.color + ';">' + (g.isQuiz ? 'اختبار النجوم' : 'استمع واختر') + '</h2>' +
+        '<div class="badge">' + (g.idx + 1) + ' من ' + g.qs.length + '</div>' +
+      '</div>' +
+      '<div class="row row-center gap12" style="margin-bottom:16px;">' +
+        '<button class="btn" style="background:' + u.color + ';" onclick="KE.play(\'' + q.target.id + '\',false)">🔊 استمع</button>' +
+        '<button class="btn btn-circle btn-amber" onclick="KE.play(\'' + q.target.id + '\',true)">🐢</button>' +
+      '</div>' +
+      '<div class="grid2">';
+
+    for (var i = 0; i < q.options.length; i++) {
+      var opt = q.options[i];
+      var isTarget = opt.id === q.target.id;
+      var cls = 'choice-card';
+      if ((g.answered || g.hint) && isTarget) cls += ' choice-correct';
+      else if (!g.answered && g.lastWrong === opt.id) cls += ' choice-wrong';
+
+      html +=
+        '<div class="cell"><div class="' + cls + '" onclick="KE.pick(\'' + opt.id + '\')">' +
+          '<img src="' + imgUrl(opt.image) + '" alt="' + opt.en + '">' +
+          ((g.answered || g.hint) && isTarget ? '<div style="font-size:22px;font-weight:700;color:#15803D;margin-top:6px;direction:ltr;">✓ ' + opt.en + '</div>' : '') +
+        '</div></div>';
+    }
+    html +=
+      '</div>' +
+      '<button class="btn" style="width:100%;margin-top:16px;background:' + u.color + ';' + (g.answered ? '' : 'opacity:0.45;') + '" ' +
+        (g.answered ? 'onclick="KE.nextQ()"' : 'disabled') + '>' +
+        (g.idx === g.qs.length - 1 ? 'النتيجة ✓' : 'التالي ←') +
+      '</button>';
+    render(html);
+  }
+
+  // ===== SENTENCES =====
+  function showSentences(unitId, idx) {
+    var u = findUnit(unitId);
+    var items = state.sentences.filter(function (s) { return s.unitId === u.id; });
+    if (!items.length || idx >= items.length) { showUnitHub(u.id); return; }
+    var s = items[idx];
+    playMp3(s.id, false);
+    learnArShown = false;
+    render(
+      '<div class="topbar">' +
+        '<button class="btn-back" onclick="KE.unitHub(\'' + u.id + '\')">→</button>' +
+        '<h2 class="title" style="color:' + u.color + ';">جمل قصيرة</h2>' +
+        '<div class="badge">' + (idx + 1) + ' من ' + items.length + '</div>' +
+      '</div>' +
+      '<div class="card" style="border-color:' + u.color + ';" onclick="KE.play(\'' + s.id + '\',false)">' +
+        '<img class="word-img" src="' + imgUrl(s.image) + '">' +
+        '<div class="word-en" style="font-size:32px;">' + s.en + '</div>' +
+        '<div class="ar-pill" id="arPill" onclick="event.stopPropagation();KE.toggleAr(\'' + s.ar.replace(/'/g, "\\'") + '\')">المعنى بالعربية</div>' +
+      '</div>' +
+      '<div class="row row-center gap12" style="margin-top:18px;">' +
+        '<button class="btn btn-circle" style="background:' + u.color + ';" onclick="KE.play(\'' + s.id + '\',false)">🔊</button>' +
+        '<button class="btn btn-circle btn-amber" onclick="KE.play(\'' + s.id + '\',true)">🐢</button>' +
+      '</div>' +
+      '<div class="nav-row">' +
+        '<button class="btn btn-outline" ' + (idx === 0 ? 'disabled style="opacity:0.4;"' : 'onclick="KE.sentences(\'' + u.id + '\',' + (idx - 1) + ')"') + '>→ السابق</button>' +
+        '<button class="btn" style="background:' + u.color + ';" onclick="KE.sentences(\'' + u.id + '\',' + (idx + 1) + ')">' + (idx === items.length - 1 ? 'إنهاء ✓' : 'التالي ←') + '</button>' +
+      '</div>'
+    );
+  }
+
+  // ===== LETTERS =====
+  function showLetters() {
+    var html =
+      '<div class="topbar">' +
+        '<button class="btn-back" onclick="KE.home()">→</button>' +
+        '<h2 class="title" style="color:#3B82F6;">الحروف الإنجليزية</h2>' +
+        '<div style="width:60px;"></div>' +
+      '</div>' +
+      '<div class="grid4">';
+    for (var i = 0; i < state.letters.length; i++) {
+      var l = state.letters[i];
+      html +=
+        '<div class="cell"><div class="letter-tile" style="background:' + l.color + ';" onclick="KE.letterDetail(' + i + ')">' +
+          '<div class="letter-big">' + l.letter + ' ' + l.letter.toLowerCase() + '</div>' +
+          '<div class="letter-sub">' + l.exampleWord + '</div>' +
+        '</div></div>';
+    }
+    html += '</div>';
+    render(html);
+  }
+
+  function showLetterDetail(idx) {
+    var l = state.letters[idx];
+    var mp3Id = 'letter_' + l.letter.toLowerCase();
+    playMp3(mp3Id, false);
+    render(
+      '<div class="topbar">' +
+        '<button class="btn-back" onclick="KE.letters()">→</button>' +
+        '<h2 class="title" style="color:' + l.color + ';direction:ltr;">' + l.letter + ' ' + l.letter.toLowerCase() + '</h2>' +
+        '<div class="badge">' + (idx + 1) + ' من 26</div>' +
+      '</div>' +
+      '<div class="card" style="padding:14px;border-color:' + l.color + ';" onclick="KE.play(\'' + mp3Id + '\',false)">' +
+        '<div class="row">' +
+          '<img src="' + imgUrl(l.image) + '" width="72" height="72" style="margin-left:14px;">' +
+          '<div style="-webkit-flex:1;flex:1;text-align:right;">' +
+            '<div style="font-size:28px;font-weight:700;direction:ltr;text-align:right;">' + l.letter + ' • ' + l.exampleWord + '</div>' +
+            '<div style="font-size:18px;color:' + l.color + ';font-weight:700;">' + l.exampleAr + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="trace-box">' +
+        '<div class="trace-guide" style="color:' + l.color + ';">' + l.letter + '</div>' +
+        '<canvas id="traceCanvas" class="trace-canvas"></canvas>' +
+        '<button class="btn btn-outline" style="position:absolute;top:8px;left:8px;min-height:44px;min-width:44px;padding:4px 12px;font-size:15px;" onclick="KE.clearTrace()">مسح</button>' +
+      '</div>' +
+      '<div class="row row-center gap12">' +
+        '<button class="btn btn-circle" style="background:' + l.color + ';" onclick="KE.play(\'' + mp3Id + '\',false)">🔊</button>' +
+        '<button class="btn btn-circle btn-amber" onclick="KE.play(\'' + mp3Id + '\',true)">🐢</button>' +
+      '</div>' +
+      '<div class="nav-row">' +
+        '<button class="btn btn-outline" ' + (idx === 0 ? 'disabled style="opacity:0.4;"' : 'onclick="KE.letterDetail(' + (idx - 1) + ')"') + '>→ السابق</button>' +
+        '<button class="btn" style="background:' + l.color + ';" ' + (idx === 25 ? 'onclick="KE.letters()"' : 'onclick="KE.letterDetail(' + (idx + 1) + ')"') + '>التالي ←</button>' +
+      '</div>'
+    );
+    initTraceCanvas(l.color);
+  }
+
+  function initTraceCanvas(color) {
+    var c = document.getElementById('traceCanvas');
+    if (!c) return;
+    c.width = c.offsetWidth;
+    c.height = c.offsetHeight;
+    var ctx = c.getContext('2d');
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 16;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    var drawing = false;
+    function getPos(e) {
+      var r = c.getBoundingClientRect();
+      var t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - r.left, y: t.clientY - r.top };
+    }
+    function start(e) { e.preventDefault(); drawing = true; var p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+    function move(e) { if (!drawing) return; e.preventDefault(); var p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    function end() { drawing = false; }
+    c.addEventListener('touchstart', start, { passive: false });
+    c.addEventListener('touchmove', move, { passive: false });
+    c.addEventListener('touchend', end);
+    c.addEventListener('mousedown', start);
+    c.addEventListener('mousemove', move);
+    c.addEventListener('mouseup', end);
+  }
+
+  // ===== ABOUT ME =====
+  function showAboutMe(idx) {
+    idx = idx || 0;
+    var p = state.profile;
+    var country = COUNTRIES[0];
+    for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].id === p.country) country = COUNTRIES[i];
+    var isGirl = p.gender === 'girl';
+    var cards = [
+      { id: 'intro_hello', en: 'Hello!', ar: 'مرحباً!', icon: '👋', color: '#F59E0B' },
+      { id: p.enName ? null : 'intro_my_name_prompt', en: p.enName ? ('My name is ' + p.enName + '.') : 'My name is ...', ar: 'اسمي ' + (p.name || p.enName || '...') + '.', icon: '😊', color: '#1F9D8B' },
+      { id: isGirl ? 'intro_girl' : 'intro_boy', en: isGirl ? 'I am a girl.' : 'I am a boy.', ar: isGirl ? 'أنا بنت.' : 'أنا ولد.', icon: isGirl ? '👧' : '👦', color: isGirl ? '#EC4899' : '#3B82F6' },
+      { id: 'intro_age_' + p.age, en: 'I am ' + (AGE_WORDS[p.age] || p.age) + ' years old.', ar: 'عمري ' + p.age + ' سنوات.', icon: '🎂', color: '#8B5CF6' },
+      { id: 'intro_live_' + country.id, en: 'I live in ' + country.en + '.', ar: 'أنا أسكن في ' + country.ar + '.', icon: '🏠', color: '#10B981' },
+      { id: 'intro_nice_to_meet', en: 'Nice to meet you!', ar: 'تشرّفت بمعرفتك!', icon: '❤️', color: '#FF6B57' }
+    ];
+    if (idx >= cards.length) { showHome(); return; }
+    var card = cards[idx];
+    if (card.id) playMp3(card.id, false); else speakText(card.en, false);
+    render(
+      '<div class="topbar">' +
+        '<button class="btn-back" onclick="KE.home()">→</button>' +
+        '<h2 class="title">عرّف بنفسك</h2>' +
+        '<button class="btn btn-outline" style="min-height:46px;padding:6px 14px;font-size:16px;" onclick="KE.editProfile()">تعديل</button>' +
+      '</div>' +
+      '<div class="card" style="border-color:' + card.color + ';" onclick="KE.speakAbout(' + idx + ',false)">' +
+        '<div style="font-size:84px;margin-bottom:10px;">' + card.icon + '</div>' +
+        '<div class="word-en" style="font-size:32px;">' + card.en + '</div>' +
+        '<div class="ar-pill" style="color:' + card.color + ';">' + card.ar + '</div>' +
+      '</div>' +
+      '<div class="row row-center gap12" style="margin-top:18px;">' +
+        '<button class="btn btn-circle" style="background:' + card.color + ';" onclick="KE.speakAbout(' + idx + ',false)">🔊</button>' +
+        '<button class="btn btn-circle btn-amber" onclick="KE.speakAbout(' + idx + ',true)">🐢</button>' +
+      '</div>' +
+      '<div class="nav-row">' +
+        '<button class="btn btn-outline" ' + (idx === 0 ? 'disabled style="opacity:0.4;"' : 'onclick="KE.aboutMe(' + (idx - 1) + ')"') + '>→ السابق</button>' +
+        '<button class="btn" style="background:' + card.color + ';" onclick="KE.aboutMe(' + (idx + 1) + ')">' + (idx === cards.length - 1 ? 'إنهاء ✓' : 'التالي ←') + '</button>' +
+      '</div>'
+    );
+    window._aboutCards = cards;
+  }
+
+  function showEditProfile() {
+    var p = state.profile;
+    var opts = '';
+    for (var i = 0; i < COUNTRIES.length; i++) {
+      var c = COUNTRIES[i];
+      opts += '<option value="' + c.id + '"' + (p.country === c.id ? ' selected' : '') + '>' + c.ar + ' (' + c.en + ')</option>';
+    }
+    var ages = '';
+    for (var a = 4; a <= 8; a++) {
+      ages += '<span class="chip' + (p.age === a ? ' chip-on' : '') + '" onclick="KE.setAge(' + a + ')">' + a + '</span>';
+    }
+    render(
+      '<div class="topbar">' +
+        '<button class="btn-back" onclick="KE.aboutMe(0)">→</button>' +
+        '<h2 class="title">بياناتي</h2>' +
+        '<div style="width:60px;"></div>' +
+      '</div>' +
+      '<div class="card" style="text-align:right;">' +
+        '<label>اسمك بالعربية:</label>' +
+        '<input id="pName" class="input" value="' + (p.name || '') + '" placeholder="مثال: آدم">' +
+        '<label>Name in English:</label>' +
+        '<input id="pEn" class="input" dir="ltr" value="' + (p.enName || '') + '" placeholder="e.g. Adam">' +
+        '<div style="margin:8px 0;">أنا: ' +
+          '<span class="chip' + (p.gender === 'boy' ? ' chip-on' : '') + '" onclick="KE.setGender(\'boy\')">ولد</span>' +
+          '<span class="chip' + (p.gender === 'girl' ? ' chip-on' : '') + '" onclick="KE.setGender(\'girl\')">بنت</span>' +
+        '</div>' +
+        '<div style="margin:8px 0;">عمري: ' + ages + '</div>' +
+        '<label>البلد:</label>' +
+        '<select id="pCountry" class="input">' + opts + '</select>' +
+        '<button class="btn" style="width:100%;margin-top:10px;" onclick="KE.saveProfile()">حفظ ✓</button>' +
+      '</div>'
+    );
+  }
+
+  window.KE = {
+    home: showHome,
+    unitHub: showUnitHub,
+    learn: showLearn,
+    listen: function (id) { startGame(id, false); },
+    quiz: function (id) { startGame(id, true); },
+    sentences: showSentences,
+    letters: showLetters,
+    letterDetail: showLetterDetail,
+    aboutMe: showAboutMe,
+    editProfile: showEditProfile,
+    play: playMp3,
+    toggleAr: function (ar) {
+      learnArShown = !learnArShown;
+      var el = document.getElementById('arPill');
+      if (el) el.innerText = learnArShown ? ar : 'المعنى بالعربية';
+    },
+    pick: function (optId) {
+      var g = game;
+      if (!g || g.answered) return;
+      var q = g.qs[g.idx];
+      if (optId === q.target.id) {
+        if (g.wrong === 0) g.firstTry++;
+        g.answered = true;
+        g.lastWrong = null;
+        playSfx('correct');
+        playMp3(q.target.id, false);
+        renderGame();
+      } else {
+        g.wrong++;
+        g.lastWrong = optId;
+        if (g.wrong >= 2) { g.hint = true; playMp3(q.target.id, false); }
+        playSfx('gentle_try_again');
+        renderGame();
+      }
+    },
+    nextQ: function () {
+      game.idx++;
+      game.wrong = 0;
+      game.answered = false;
+      game.hint = false;
+      game.lastWrong = null;
+      renderGame();
+      if (game.idx < game.qs.length) playMp3(game.qs[game.idx].target.id, false);
+    },
+    clearTrace: function () {
+      var c = document.getElementById('traceCanvas');
+      if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    },
+    speakAbout: function (idx, slow) {
+      var card = window._aboutCards && window._aboutCards[idx];
+      if (!card) return;
+      if (card.id) playMp3(card.id, slow); else speakText(card.en, slow);
+    },
+    setAge: function (a) { state.profile.age = a; showEditProfile(); },
+    setGender: function (g) { state.profile.gender = g; showEditProfile(); },
+    saveProfile: function () {
+      state.profile.name = (document.getElementById('pName').value || '').trim();
+      state.profile.enName = (document.getElementById('pEn').value || '').trim();
+      state.profile.country = document.getElementById('pCountry').value;
+      saveJson('ke_lite_profile', state.profile);
+      showAboutMe(0);
+    }
+  };
+
+  // Load all 3 JSON files and start immediately
+  var loaded = 0;
+  function done() { if (++loaded === 3) showHome(); }
+  fetchJson(BASE + 'content/units.json', function (e, d) { if (d) state.units = d.units; done(); });
+  fetchJson(BASE + 'content/letters.json', function (e, d) { if (d) state.letters = d.letters; done(); });
+  fetchJson(BASE + 'content/sentences.json', function (e, d) { if (d) state.sentences = d.sentences; done(); });
+})();
+</script>
+</body>
+</html>
