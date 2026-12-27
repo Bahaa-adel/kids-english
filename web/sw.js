@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kids-english-pwa-v2';
+const CACHE_NAME = 'kids-english-pwa-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -46,6 +46,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // Let iOS/iPad Safari handle HTTP Range requests (e.g. MP3 audio) natively.
+  if (req.headers.has('range')) return;
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
