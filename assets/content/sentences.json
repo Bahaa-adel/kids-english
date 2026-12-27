@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "sentences": [
+    { "id": "sent_colors_1", "unitId": "colors", "en": "The apple is red.", "ar": "التفاحة حمراء.", "image": "assets/images/food_apple.png" },
+    { "id": "sent_colors_2", "unitId": "colors", "en": "I like blue.", "ar": "أنا أحب اللون الأزرق.", "image": "assets/images/colors_blue.png" },
+    { "id": "sent_numbers_1", "unitId": "numbers", "en": "I am five.", "ar": "عمري خمس سنوات.", "image": "assets/images/numbers_five.png" },
+    { "id": "sent_numbers_2", "unitId": "numbers", "en": "I see two cats.", "ar": "أرى قطتين.", "image": "assets/images/animals_cat.png" },
+    { "id": "sent_animals_1", "unitId": "animals", "en": "The dog is big.", "ar": "الكلب كبير.", "image": "assets/images/animals_dog.png" },
+    { "id": "sent_animals_2", "unitId": "animals", "en": "The bird can fly.", "ar": "العصفور يستطيع الطيران.", "image": "assets/images/animals_bird.png" },
+    { "id": "sent_food_1", "unitId": "food", "en": "I like milk.", "ar": "أنا أحب الحليب.", "image": "assets/images/food_milk.png" },
+    { "id": "sent_food_2", "unitId": "food", "en": "I eat rice.", "ar": "أنا آكل الأرز.", "image": "assets/images/food_rice.png" },
+    { "id": "sent_family_1", "unitId": "family", "en": "This is my mother.", "ar": "هذه أمي.", "image": "assets/images/family_mother.png" },
+    { "id": "sent_family_2", "unitId": "family", "en": "I love my family.", "ar": "أنا أحب عائلتي.", "image": "assets/images/family_family.png" },
+    { "id": "sent_body_1", "unitId": "body", "en": "I have two eyes.", "ar": "لدي عينان.", "image": "assets/images/body_eye.png" },
+    { "id": "sent_body_2", "unitId": "body", "en": "This is my hand.", "ar": "هذه يدي.", "image": "assets/images/body_hand.png" },
+    { "id": "sent_home_1", "unitId": "home_school", "en": "This is my book.", "ar": "هذا كتابي.", "image": "assets/images/home_book.png" },
+    { "id": "sent_home_2", "unitId": "home_school", "en": "Open the door.", "ar": "افتح الباب.", "image": "assets/images/home_door.png" },
+    { "id": "sent_toys_1", "unitId": "toys_transport", "en": "I have a ball.", "ar": "لدي كرة.", "image": "assets/images/toys_ball.png" },
+    { "id": "sent_toys_2", "unitId": "toys_transport", "en": "The car is fast.", "ar": "السيارة سريعة.", "image": "assets/images/toys_car.png" }
+  ]
+}
+

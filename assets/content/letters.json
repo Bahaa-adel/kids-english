@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "letters": [
+    { "letter": "A", "exampleWord": "apple", "exampleAr": "تفاحة", "image": "assets/images/food_apple.png", "color": "#EF4444" },
+    { "letter": "B", "exampleWord": "ball", "exampleAr": "كرة", "image": "assets/images/toys_ball.png", "color": "#3B82F6" },
+    { "letter": "C", "exampleWord": "cat", "exampleAr": "قطة", "image": "assets/images/animals_cat.png", "color": "#F59E0B" },
+    { "letter": "D", "exampleWord": "dog", "exampleAr": "كلب", "image": "assets/images/animals_dog.png", "color": "#10B981" },
+    { "letter": "E", "exampleWord": "egg", "exampleAr": "بيضة", "image": "assets/images/food_egg.png", "color": "#F97316" },
+    { "letter": "F", "exampleWord": "fish", "exampleAr": "سمكة", "image": "assets/images/animals_fish.png", "color": "#06B6D4" },
+    { "letter": "G", "exampleWord": "girl", "exampleAr": "بنت", "image": "assets/images/family_girl.png", "color": "#EC4899" },
+    { "letter": "H", "exampleWord": "house", "exampleAr": "بيت", "image": "assets/images/home_house.png", "color": "#8B5CF6" },
+    { "letter": "I", "exampleWord": "ice", "exampleAr": "ثلج", "image": "assets/images/letters_ice.png", "color": "#0EA5E9" },
+    { "letter": "J", "exampleWord": "juice", "exampleAr": "عصير", "image": "assets/images/letters_juice.png", "color": "#F97316" },
+    { "letter": "K", "exampleWord": "kite", "exampleAr": "طائرة ورقية", "image": "assets/images/toys_kite.png", "color": "#14B8A6" },
+    { "letter": "L", "exampleWord": "lion", "exampleAr": "أسد", "image": "assets/images/animals_lion.png", "color": "#EAB308" },
+    { "letter": "M", "exampleWord": "milk", "exampleAr": "حليب", "image": "assets/images/food_milk.png", "color": "#3B82F6" },
+    { "letter": "N", "exampleWord": "nose", "exampleAr": "أنف", "image": "assets/images/body_nose.png", "color": "#F43F5E" },
+    { "letter": "O", "exampleWord": "orange", "exampleAr": "برتقالة", "image": "assets/images/letters_orange.png", "color": "#FB923C" },
+    { "letter": "P", "exampleWord": "pencil", "exampleAr": "قلم رصاص", "image": "assets/images/home_pencil.png", "color": "#A855F7" },
+    { "letter": "Q", "exampleWord": "queen", "exampleAr": "ملكة", "image": "assets/images/letters_queen.png", "color": "#EC4899" },
+    { "letter": "R", "exampleWord": "rabbit", "exampleAr": "أرنب", "image": "assets/images/animals_rabbit.png", "color": "#22C55E" },
+    { "letter": "S", "exampleWord": "sun", "exampleAr": "شمس", "image": "assets/images/letters_sun.png", "color": "#F59E0B" },
+    { "letter": "T", "exampleWord": "train", "exampleAr": "قطار", "image": "assets/images/toys_train.png", "color": "#EF4444" },
+    { "letter": "U", "exampleWord": "umbrella", "exampleAr": "مظلة", "image": "assets/images/letters_umbrella.png", "color": "#6366F1" },
+    { "letter": "V", "exampleWord": "van", "exampleAr": "شاحنة صغيرة", "image": "assets/images/letters_van.png", "color": "#0EA5E9" },
+    { "letter": "W", "exampleWord": "water", "exampleAr": "ماء", "image": "assets/images/food_water.png", "color": "#06B6D4" },
+    { "letter": "X", "exampleWord": "box", "exampleAr": "صندوق", "image": "assets/images/letters_box.png", "color": "#D97706", "noteAr": "حرف X في نهاية الكلمة" },
+    { "letter": "Y", "exampleWord": "yellow", "exampleAr": "أصفر", "image": "assets/images/letters_yellow.png", "color": "#CA8A04" },
+    { "letter": "Z", "exampleWord": "zebra", "exampleAr": "حمار وحشي", "image": "assets/images/letters_zebra.png", "color": "#1F9D8B" }
+  ]
+}
+

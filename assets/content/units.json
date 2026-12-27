@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "units": [
+    {
+      "id": "colors",
+      "order": 1,
+      "titleEn": "Colors",
+      "titleAr": "الألوان",
+      "color": "#EF4444",
+      "words": [
+        { "id": "colors_red", "en": "red", "ar": "أحمر", "image": "assets/images/colors_red.png" },
+        { "id": "colors_blue", "en": "blue", "ar": "أزرق", "image": "assets/images/colors_blue.png" },
+        { "id": "colors_green", "en": "green", "ar": "أخضر", "image": "assets/images/colors_green.png" },
+        { "id": "colors_yellow", "en": "yellow", "ar": "أصفر", "image": "assets/images/colors_yellow.png" },
+        { "id": "colors_orange", "en": "orange", "ar": "برتقالي", "image": "assets/images/colors_orange.png" },
+        { "id": "colors_pink", "en": "pink", "ar": "وردي", "image": "assets/images/colors_pink.png" },
+        { "id": "colors_purple", "en": "purple", "ar": "بنفسجي", "image": "assets/images/colors_purple.png" },
+        { "id": "colors_black", "en": "black", "ar": "أسود", "image": "assets/images/colors_black.png" },
+        { "id": "colors_white", "en": "white", "ar": "أبيض", "image": "assets/images/colors_white.png" },
+        { "id": "colors_brown", "en": "brown", "ar": "بني", "image": "assets/images/colors_brown.png" }
+      ]
+    },
+    {
+      "id": "numbers",
+      "order": 2,
+      "titleEn": "Numbers",
+      "titleAr": "الأرقام",
+      "color": "#F59E0B",
+      "words": [
+        { "id": "numbers_one", "en": "one", "ar": "واحد", "image": "assets/images/numbers_one.png" },
+        { "id": "numbers_two", "en": "two", "ar": "اثنان", "image": "assets/images/numbers_two.png" },
+        { "id": "numbers_three", "en": "three", "ar": "ثلاثة", "image": "assets/images/numbers_three.png" },
+        { "id": "numbers_four", "en": "four", "ar": "أربعة", "image": "assets/images/numbers_four.png" },
+        { "id": "numbers_five", "en": "five", "ar": "خمسة", "image": "assets/images/numbers_five.png" },
+        { "id": "numbers_six", "en": "six", "ar": "ستة", "image": "assets/images/numbers_six.png" },
+        { "id": "numbers_seven", "en": "seven", "ar": "سبعة", "image": "assets/images/numbers_seven.png" },
+        { "id": "numbers_eight", "en": "eight", "ar": "ثمانية", "image": "assets/images/numbers_eight.png" },
+        { "id": "numbers_nine", "en": "nine", "ar": "تسعة", "image": "assets/images/numbers_nine.png" },
+        { "id": "numbers_ten", "en": "ten", "ar": "عشرة", "image": "assets/images/numbers_ten.png" }
+      ]
+    },
+    {
+      "id": "animals",
+      "order": 3,
+      "titleEn": "Animals",
+      "titleAr": "الحيوانات",
+      "color": "#2BB673",
+      "words": [
+        { "id": "animals_cat", "en": "cat", "ar": "قطة", "image": "assets/images/animals_cat.png" },
+        { "id": "animals_dog", "en": "dog", "ar": "كلب", "image": "assets/images/animals_dog.png" },
+        { "id": "animals_bird", "en": "bird", "ar": "عصفور", "image": "assets/images/animals_bird.png" },
+        { "id": "animals_fish", "en": "fish", "ar": "سمكة", "image": "assets/images/animals_fish.png" },
+        { "id": "animals_cow", "en": "cow", "ar": "بقرة", "image": "assets/images/animals_cow.png" },
+        { "id": "animals_horse", "en": "horse", "ar": "حصان", "image": "assets/images/animals_horse.png" },
+        { "id": "animals_lion", "en": "lion", "ar": "أسد", "image": "assets/images/animals_lion.png" },
+        { "id": "animals_elephant", "en": "elephant", "ar": "فيل", "image": "assets/images/animals_elephant.png" },
+        { "id": "animals_monkey", "en": "monkey", "ar": "قرد", "image": "assets/images/animals_monkey.png" },
+        { "id": "animals_rabbit", "en": "rabbit", "ar": "أرنب", "image": "assets/images/animals_rabbit.png" }
+      ]
+    },
+    {
+      "id": "food",
+      "order": 4,
+      "titleEn": "Food",
+      "titleAr": "الطعام",
+      "color": "#F97316",
+      "words": [
+        { "id": "food_apple", "en": "apple", "ar": "تفاحة", "image": "assets/images/food_apple.png" },
+        { "id": "food_banana", "en": "banana", "ar": "موزة", "image": "assets/images/food_banana.png" },
+        { "id": "food_bread", "en": "bread", "ar": "خبز", "image": "assets/images/food_bread.png" },
+        { "id": "food_milk", "en": "milk", "ar": "حليب", "image": "assets/images/food_milk.png" },
+        { "id": "food_egg", "en": "egg", "ar": "بيضة", "image": "assets/images/food_egg.png" },
+        { "id": "food_cheese", "en": "cheese", "ar": "جبن", "image": "assets/images/food_cheese.png" },
+        { "id": "food_rice", "en": "rice", "ar": "أرز", "image": "assets/images/food_rice.png" },
+        { "id": "food_water", "en": "water", "ar": "ماء", "image": "assets/images/food_water.png" },
+        { "id": "food_carrot", "en": "carrot", "ar": "جزرة", "image": "assets/images/food_carrot.png" },
+        { "id": "food_grapes", "en": "grapes", "ar": "عنب", "image": "assets/images/food_grapes.png" }
+      ]
+    },
+    {
+      "id": "family",
+      "order": 5,
+      "titleEn": "Family",
+      "titleAr": "العائلة",
+      "color": "#EC4899",
+      "words": [
+        { "id": "family_mother", "en": "mother", "ar": "أم", "image": "assets/images/family_mother.png" },
+        { "id": "family_father", "en": "father", "ar": "أب", "image": "assets/images/family_father.png" },
+        { "id": "family_brother", "en": "brother", "ar": "أخ", "image": "assets/images/family_brother.png" },
+        { "id": "family_sister", "en": "sister", "ar": "أخت", "image": "assets/images/family_sister.png" },
+        { "id": "family_baby", "en": "baby", "ar": "رضيع", "image": "assets/images/family_baby.png" },
+        { "id": "family_grandfather", "en": "grandfather", "ar": "جد", "image": "assets/images/family_grandfather.png" },
+        { "id": "family_grandmother", "en": "grandmother", "ar": "جدة", "image": "assets/images/family_grandmother.png" },
+        { "id": "family_family", "en": "family", "ar": "عائلة", "image": "assets/images/family_family.png" },
+        { "id": "family_boy", "en": "boy", "ar": "ولد", "image": "assets/images/family_boy.png" },
+        { "id": "family_girl", "en": "girl", "ar": "بنت", "image": "assets/images/family_girl.png" }
+      ]
+    },
+    {
+      "id": "body",
+      "order": 6,
+      "titleEn": "Body",
+      "titleAr": "الجسم",
+      "color": "#8B5CF6",
+      "words": [
+        { "id": "body_eye", "en": "eye", "ar": "عين", "image": "assets/images/body_eye.png" },
+        { "id": "body_ear", "en": "ear", "ar": "أذن", "image": "assets/images/body_ear.png" },
+        { "id": "body_nose", "en": "nose", "ar": "أنف", "image": "assets/images/body_nose.png" },
+        { "id": "body_mouth", "en": "mouth", "ar": "فم", "image": "assets/images/body_mouth.png" },
+        { "id": "body_hand", "en": "hand", "ar": "يد", "image": "assets/images/body_hand.png" },
+        { "id": "body_foot", "en": "foot", "ar": "قدم", "image": "assets/images/body_foot.png" },
+        { "id": "body_leg", "en": "leg", "ar": "ساق", "image": "assets/images/body_leg.png" },
+        { "id": "body_arm", "en": "arm", "ar": "ذراع", "image": "assets/images/body_arm.png" },
+        { "id": "body_hair", "en": "hair", "ar": "شعر", "image": "assets/images/body_hair.png" },
+        { "id": "body_tooth", "en": "tooth", "ar": "سن", "image": "assets/images/body_tooth.png" }
+      ]
+    },
+    {
+      "id": "home_school",
+      "order": 7,
+      "titleEn": "Home and school",
+      "titleAr": "البيت والمدرسة",
+      "color": "#0EA5E9",
+      "words": [
+        { "id": "home_house", "en": "house", "ar": "بيت", "image": "assets/images/home_house.png" },
+        { "id": "home_door", "en": "door", "ar": "باب", "image": "assets/images/home_door.png" },
+        { "id": "home_bed", "en": "bed", "ar": "سرير", "image": "assets/images/home_bed.png" },
+        { "id": "home_chair", "en": "chair", "ar": "كرسي", "image": "assets/images/home_chair.png" },
+        { "id": "home_book", "en": "book", "ar": "كتاب", "image": "assets/images/home_book.png" },
+        { "id": "home_pencil", "en": "pencil", "ar": "قلم رصاص", "image": "assets/images/home_pencil.png" },
+        { "id": "home_bag", "en": "bag", "ar": "حقيبة", "image": "assets/images/home_bag.png" },
+        { "id": "home_clock", "en": "clock", "ar": "ساعة", "image": "assets/images/home_clock.png" },
+        { "id": "home_phone", "en": "phone", "ar": "هاتف", "image": "assets/images/home_phone.png" },
+        { "id": "home_school", "en": "school", "ar": "مدرسة", "image": "assets/images/home_school.png" }
+      ]
+    },
+    {
+      "id": "toys_transport",
+      "order": 8,
+      "titleEn": "Toys and transport",
+      "titleAr": "الألعاب والمواصلات",
+      "color": "#14B8A6",
+      "words": [
+        { "id": "toys_ball", "en": "ball", "ar": "كرة", "image": "assets/images/toys_ball.png" },
+        { "id": "toys_doll", "en": "doll", "ar": "دمية", "image": "assets/images/toys_doll.png" },
+        { "id": "toys_car", "en": "car", "ar": "سيارة", "image": "assets/images/toys_car.png" },
+        { "id": "toys_bus", "en": "bus", "ar": "حافلة", "image": "assets/images/toys_bus.png" },
+        { "id": "toys_bike", "en": "bike", "ar": "دراجة", "image": "assets/images/toys_bike.png" },
+        { "id": "toys_train", "en": "train", "ar": "قطار", "image": "assets/images/toys_train.png" },
+        { "id": "toys_plane", "en": "plane", "ar": "طائرة", "image": "assets/images/toys_plane.png" },
+        { "id": "toys_boat", "en": "boat", "ar": "قارب", "image": "assets/images/toys_boat.png" },
+        { "id": "toys_kite", "en": "kite", "ar": "طائرة ورقية", "image": "assets/images/toys_kite.png" },
+        { "id": "toys_balloon", "en": "balloon", "ar": "بالون", "image": "assets/images/toys_balloon.png" }
+      ]
+    }
+  ]
+}
